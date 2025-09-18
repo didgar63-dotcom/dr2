@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles (extracted from your HTML template) */
+:root { --gradient-start: #667eea; --gradient-end: #764ba2; }
+
+html.rtl { direction: rtl; }
+html.ltr { direction: ltr; }
+
+.gradient-bg {
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+}
+.card-hover { transition: all .3s ease; }
+.card-hover:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+.animate-float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-20px);} }
+.typing-animation { overflow: hidden; border-right: 3px solid #667eea; white-space: nowrap; animation: typing 3.5s steps(40,end), blink-caret .75s step-end infinite; }
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink-caret { from,to{ border-color: transparent } 50% { border-color: #667eea } }
+.parallax { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+.glass-effect { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
+.pulse-animation { animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1) } 50% { transform: scale(1.05) } 100% { transform: scale(1) } }
+.slide-in { animation: slideIn 1s ease-out; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+.counter { font-size: 3rem; font-weight: bold; color: var(--gradient-start); }
+.testimonial-card { background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1)); border: 1px solid rgba(102,126,234,0.2); }
+.contact-form { background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7)); backdrop-filter: blur(10px); }
+.nav-link { position: relative; transition: all .3s ease; }
+.nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 50%; background: var(--gradient-start); transition: all .3s ease; }
+.nav-link:hover::after { width: 100%; left: 0; }
+.lang-btn { transition: all .3s ease; border: 2px solid transparent; }
+.lang-btn.active { background: var(--gradient-start); color: white; border-color: var(--gradient-start); }
+.lang-btn:hover { border-color: var(--gradient-start); background: rgba(102,126,234,0.1); }
+.fade-in { animation: fadeIn .5s ease-in; }
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+.ar-font { font-family: 'Amiri', 'Vazirmatn', serif; }
+.en-font { font-family: 'Inter', 'Roboto', sans-serif; }
